@@ -1,9 +1,9 @@
 {
-  "since": "2026-09-17",
-  "until": "2026-12-16",
+  "since": "2026-09-18",
+  "until": "2026-12-17",
   "days": 90,
-  "total_prs": 22449,
-  "total_people": 3600,
+  "total_prs": 22467,
+  "total_people": 3608,
   "repos": [
     "vllm-project/vllm",
     "sgl-project/sglang",
