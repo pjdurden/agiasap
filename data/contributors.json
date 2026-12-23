@@ -1,84 +1,84 @@
 [
   {
     "login": "hnyls2002",
-    "merged": 517,
+    "merged": 514,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "mickqian",
-    "merged": 501,
+    "merged": 502,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "metamergebot",
-    "merged": 420,
+    "merged": 419,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "ch-wan",
-    "merged": 315,
+    "merged": 318,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "BugenZhao",
-    "merged": 291,
+    "merged": 295,
     "repos": [
       "vllm"
     ]
   },
   {
     "login": "dstrodtman",
-    "merged": 210,
+    "merged": 206,
     "repos": [
       "ray"
     ]
   },
   {
-    "login": "AndreasKaratzas",
-    "merged": 188,
-    "repos": [
-      "vllm"
-    ]
-  },
-  {
-    "login": "ggerganov",
-    "merged": 180,
+    "login": "allozaur",
+    "merged": 179,
     "repos": [
       "llama.cpp"
     ]
   },
   {
-    "login": "allozaur",
+    "login": "ggerganov",
     "merged": 177,
     "repos": [
       "llama.cpp"
     ]
   },
   {
+    "login": "AndreasKaratzas",
+    "merged": 175,
+    "repos": [
+      "vllm"
+    ]
+  },
+  {
     "login": "BBuf",
-    "merged": 171,
+    "merged": 167,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "alphabetc1",
-    "merged": 165,
+    "merged": 160,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "ngxson",
-    "merged": 154,
+    "merged": 153,
     "repos": [
       "llama.cpp"
     ]
@@ -93,43 +93,36 @@
   },
   {
     "login": "hmellor",
-    "merged": 145,
+    "merged": 147,
     "repos": [
       "transformers",
       "vllm"
     ]
   },
   {
-    "login": "elliot-barn",
-    "merged": 128,
-    "repos": [
-      "ray"
-    ]
-  },
-  {
     "login": "lezcano",
-    "merged": 126,
+    "merged": 127,
     "repos": [
       "triton"
     ]
   },
   {
     "login": "ShangmingCai",
-    "merged": 125,
+    "merged": 126,
     "repos": [
       "sglang"
     ]
   },
   {
-    "login": "ServeurpersoCom",
-    "merged": 123,
+    "login": "elliot-barn",
+    "merged": 126,
     "repos": [
-      "llama.cpp"
+      "ray"
     ]
   },
   {
-    "login": "am17an",
-    "merged": 123,
+    "login": "ServeurpersoCom",
+    "merged": 124,
     "repos": [
       "llama.cpp"
     ]
@@ -142,6 +135,13 @@
     ]
   },
   {
+    "login": "am17an",
+    "merged": 121,
+    "repos": [
+      "llama.cpp"
+    ]
+  },
+  {
     "login": "nvpohanh",
     "merged": 114,
     "repos": [
@@ -149,57 +149,64 @@
     ]
   },
   {
+    "login": "aoshen02",
+    "merged": 112,
+    "repos": [
+      "vllm"
+    ]
+  },
+  {
     "login": "khluu",
-    "merged": 113,
+    "merged": 112,
     "repos": [
       "ray",
       "vllm"
     ]
   },
   {
-    "login": "aoshen02",
-    "merged": 113,
-    "repos": [
-      "vllm"
-    ]
-  },
-  {
     "login": "michaelzhang-ai",
-    "merged": 111,
+    "merged": 112,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "Fridge003",
-    "merged": 107,
+    "merged": 108,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "Thangnguyenvn98",
-    "merged": 95,
+    "merged": 96,
     "repos": [
       "vllm"
     ]
   },
   {
     "login": "zhaoyangwang-nvidia",
-    "merged": 93,
+    "merged": 96,
     "repos": [
       "TensorRT-LLM"
     ]
   },
   {
-    "login": "njhill",
+    "login": "stefankoncarevic",
+    "merged": 89,
+    "repos": [
+      "vllm"
+    ]
+  },
+  {
+    "login": "mgoin",
     "merged": 87,
     "repos": [
       "vllm"
     ]
   },
   {
-    "login": "stefankoncarevic",
+    "login": "njhill",
     "merged": 86,
     "repos": [
       "vllm"
@@ -207,28 +214,21 @@
   },
   {
     "login": "kpham-sgl",
-    "merged": 84,
+    "merged": 85,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "JunyiXu-nv",
-    "merged": 84,
+    "merged": 85,
     "repos": [
       "TensorRT-LLM"
     ]
   },
   {
-    "login": "mgoin",
-    "merged": 80,
-    "repos": [
-      "vllm"
-    ]
-  },
-  {
     "login": "DarkSharpness",
-    "merged": 80,
+    "merged": 81,
     "repos": [
       "sglang"
     ]
@@ -236,13 +236,6 @@
   {
     "login": "JustinTong0323",
     "merged": 80,
-    "repos": [
-      "sglang"
-    ]
-  },
-  {
-    "login": "zcnrex",
-    "merged": 77,
     "repos": [
       "sglang"
     ]
@@ -256,14 +249,21 @@
   },
   {
     "login": "gau-nernst",
-    "merged": 72,
+    "merged": 75,
     "repos": [
       "vllm"
     ]
   },
   {
+    "login": "zcnrex",
+    "merged": 75,
+    "repos": [
+      "sglang"
+    ]
+  },
+  {
     "login": "tarekziade",
-    "merged": 71,
+    "merged": 69,
     "repos": [
       "transformers"
     ]
@@ -276,11 +276,10 @@
     ]
   },
   {
-    "login": "mmangkad",
-    "merged": 67,
+    "login": "leejnau",
+    "merged": 68,
     "repos": [
-      "sglang",
-      "transformers"
+      "sglang"
     ]
   },
   {
@@ -291,17 +290,11 @@
     ]
   },
   {
-    "login": "leejnau",
+    "login": "mmangkad",
     "merged": 66,
     "repos": [
-      "sglang"
-    ]
-  },
-  {
-    "login": "CISC",
-    "merged": 66,
-    "repos": [
-      "llama.cpp"
+      "sglang",
+      "transformers"
     ]
   },
   {
@@ -312,8 +305,15 @@
     ]
   },
   {
+    "login": "CISC",
+    "merged": 64,
+    "repos": [
+      "llama.cpp"
+    ]
+  },
+  {
     "login": "lori-ren",
-    "merged": 65,
+    "merged": 64,
     "repos": [
       "TensorRT-LLM"
     ]
@@ -333,24 +333,24 @@
     ]
   },
   {
-    "login": "angt",
-    "merged": 63,
-    "repos": [
-      "llama.cpp"
-    ]
-  },
-  {
     "login": "moraxu",
-    "merged": 61,
+    "merged": 63,
     "repos": [
       "TensorRT-LLM"
     ]
   },
   {
-    "login": "sherlockwu",
+    "login": "angt",
+    "merged": 62,
+    "repos": [
+      "llama.cpp"
+    ]
+  },
+  {
+    "login": "liji-nv",
     "merged": 60,
     "repos": [
-      "sglang"
+      "TensorRT-LLM"
     ]
   }
 ]
