@@ -265,6 +265,15 @@ BLOCK = re.compile(
 )
 
 
+def md_text(value: str) -> str:
+    """
+    One line of plain text. Names and affiliations are typed by strangers, so a
+    line break or a link in one must not become structure in the mirror.
+    """
+    flat = " ".join(value.split()).replace("—", "-")
+    return re.sub(r"([\\`*_\[\]<>|#])", r"\\\1", flat)
+
+
 def to_markdown(page: str, rows, meta, sigs, fund) -> str:
     """Derive the plain-text mirror from the rendered page, so the two cannot drift."""
     article = re.search(r"<header class=\"hero\"(.*?)</footer>", page, re.S)
@@ -347,8 +356,8 @@ def to_markdown(page: str, rows, meta, sigs, fund) -> str:
         "",
     ]
     for s in sigs:
-        aff = f', {s["affiliation"]}' if s.get("affiliation") else ""
-        lines.append(f'- {s["name"]} (@{s["github"]}){aff}')
+        aff = f', {md_text(s["affiliation"])}' if s.get("affiliation") else ""
+        lines.append(f'- {md_text(s["name"])} (@{s["github"]}){aff}')
     lines += ["", "## Funding addresses", ""]
     for w in fund.get("wallets") or []:
         lines.append(f'- {w["chain"]}: `{w["address"]}` ({", ".join(w.get("assets", []))})')

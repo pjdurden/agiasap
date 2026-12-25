@@ -71,6 +71,11 @@ check("a full read is not", "at least" not in build_site.traction_strip([], fig,
 # --- markdown mirror
 check("line breaks keep their space", "intelligence, as soon as possible." in mirror)
 check("mirror lists signatories", all(f"@{s['github']}" in mirror for s in sigs))
+hostile = {"name": "Eve\n\n## Planted\n[x](https://evil.example)", "github": "eve", "lane": "infra",
+           "signed": "2026-08-09", "affiliation": "a\n- planted"}
+listed = build_site.to_markdown(page, rows, meta, [hostile], fund)
+check("a signatory cannot add structure to the mirror",
+      "\n## Planted" not in listed and "\n- planted" not in listed and "[x](" not in listed)
 check("mirror lists wallets", all(w["address"] in mirror for w in fund.get("wallets") or []))
 
 
