@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Signing means you agree with the claim in section I of the declaration.
+        Signing means you agree with "The claim" on the site.
         It does not commit you to anything else: not to a lane, not to money, and
-        not to any position taken in section III or IV.
+        not to any position taken in "The obstacle" or "The exchange".
 
         Your GitHub username is taken from this issue automatically, so you cannot
         sign as anyone else and you do not need to type it. A pull request will be
@@ -65,5 +65,5 @@ body:
     attributes:
       label: Confirm
       options:
-        - label: I agree with the claim in section I, and I am signing for myself.
+        - label: I agree with "The claim" on the site, and I am signing for myself.
           required: true

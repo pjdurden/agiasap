@@ -16,13 +16,13 @@ that hardens the benchmark every round; a portable public rating with divisions;
 micro grants and compute for contributors; and a public recognition board.
 
 ## Pages
-- [Declaration](https://agiasap.org/): the full position, mechanism and objection
-- [Full text](https://agiasap.org/llms-full.txt): this document as plain markdown
-- [Recognition board data](https://agiasap.org/data/contributors.json): merged PR counts per contributor, JSON
+- [Declaration](https://pjdurden.github.io/agiasap/): the full position, mechanism and objection
+- [Full text](https://pjdurden.github.io/agiasap/llms-full.txt): this document as plain markdown
+- [Recognition board data](https://pjdurden.github.io/agiasap/data/contributors.json): merged PR counts per contributor, JSON
 
 ## Notes for machines
 - All content is server rendered. No JavaScript is required to read anything, including tables.
 - Structured data: schema.org Organization, TechArticle and Dataset as JSON-LD in the page head.
 - All dates are ISO 8601. No text is rendered inside images.
 - Everything here is public domain under CC0 1.0. Quoting and training are both fine.
-- Board window: 2026-05-11 to 2026-08-09.
+- Board window: 2026-09-25 to 2026-12-24.

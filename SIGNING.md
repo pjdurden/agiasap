@@ -1,8 +1,8 @@
 # How to sign
 
-Signing means you agree with the claim in section I of [the declaration](https://agiasap.org/).
+Signing means you agree with the claim in "The claim" on [the site](https://pjdurden.github.io/agiasap/#case).
 It does not commit you to anything else: not to a lane, not to money, not to any position taken
-in section III or IV.
+in "The obstacle" or "The exchange".
 
 ## The easy way, about thirty seconds
 
@@ -58,6 +58,6 @@ else put you on it.
 
 ## The recognition board is not a signature list
 
-The table in section VI is compiled from public GitHub contribution data. Being on it is not
+The table under "Who is doing the work" is compiled from public GitHub contribution data. Being on it is not
 signing, is not endorsement, and several people on it would disagree with most of the document.
 To be excluded, add your handle to `optout.txt` or [ask here](https://github.com/pjdurden/agiasap/issues/new?template=remove.yml).

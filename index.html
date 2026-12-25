@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AGI ASAP: funding the people who move the open AI stack</title>
-<meta name="description" content="Prizes, grants and compute for the people building open AI infrastructure. Held-out tournaments on real problems, a portable rating, and a public ledger. Every figure on this page is read from a chain or an API.">
-<link rel="canonical" href="https://agiasap.org/">
-<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full text, machine readable">
+<meta name="description" content="Prizes, grants and compute for the people building open AI infrastructure. Held-out tournaments on real problems, a portable rating, and a public ledger. Board, signature and treasury figures are built from public data.">
+<link rel="canonical" href="https://pjdurden.github.io/agiasap/">
+<link rel="alternate" type="text/markdown" href="llms-full.txt" title="Full text, machine readable">
 <meta property="og:title" content="AGI ASAP">
 <meta property="og:description" content="Prizes, grants and compute for the people building open AI infrastructure. Compute is capital gated. Attention is not.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://agiasap.org/">
+<meta property="og:url" content="https://pjdurden.github.io/agiasap/">
 
 <script type="application/ld+json">
 {
@@ -18,21 +18,21 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://agiasap.org/#org",
+      "@id": "https://pjdurden.github.io/agiasap/#org",
       "name": "AGI ASAP",
-      "url": "https://agiasap.org/",
+      "url": "https://pjdurden.github.io/agiasap/",
       "description": "Prizes, grants and compute for contributors to open AI infrastructure, awarded through held-out tournaments with a public ledger.",
       "foundingDate": "2026-08-09",
       "knowsAbout": ["artificial general intelligence", "AI infrastructure", "open source", "inference optimization"]
     },
     {
       "@type": "TechArticle",
-      "@id": "https://agiasap.org/#declaration",
+      "@id": "https://pjdurden.github.io/agiasap/#declaration",
       "headline": "AGI ASAP",
       "datePublished": "2026-08-09",
-      "dateModified": "2026-08-09",
+      "dateModified": "2026-12-25",
       "version": "0.1",
-      "publisher": { "@id": "https://agiasap.org/#org" },
+      "publisher": { "@id": "https://pjdurden.github.io/agiasap/#org" },
       "isAccessibleForFree": true,
       "license": "https://creativecommons.org/publicdomain/zero/1.0/",
       "abstract": "Compute is capital gated. Attention is not. The bottleneck on open AI infrastructure is the number of competent people working on it."
@@ -41,7 +41,7 @@
       "@type": "Dataset",
       "name": "AGI ASAP recognition board",
       "description": "Merged pull request counts per contributor across the open AI infrastructure stack.",
-      "url": "https://agiasap.org/data/contributors.json",
+      "url": "https://pjdurden.github.io/agiasap/data/contributors.json",
       "encodingFormat": "application/json",
       "license": "https://creativecommons.org/publicdomain/zero/1.0/",
       "isAccessibleForFree": true
@@ -52,21 +52,21 @@
 
 <style>
   :root {
-    --paper: #fbfaf7; --ink: #16171a; --ink-soft: #4a4d55; --ink-faint: #8a8e98;
-    --rule: #ddd9d0; --rule-soft: #ebe7df; --mark: #b3300e; --wash: #f4f1ea;
+    --paper: #fbfaf7; --ink: #16171a; --ink-soft: #4a4d55; --ink-faint: #666a73;
+    --rule: #ddd9d0; --rule-soft: #ebe7df; --mark: #b3300e; --on-mark: #fff; --wash: #f4f1ea;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
     --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #141517; --ink: #e9e7e2; --ink-soft: #a8aab1; --ink-faint: #6e727b;
-      --rule: #2b2d32; --rule-soft: #212327; --mark: #ff6a3d; --wash: #1a1c1f;
+      --paper: #141517; --ink: #e9e7e2; --ink-soft: #a8aab1; --ink-faint: #8b8f98;
+      --rule: #2b2d32; --rule-soft: #212327; --mark: #ff6a3d; --on-mark: #141517; --wash: #1a1c1f;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #141517; --ink: #e9e7e2; --ink-soft: #a8aab1; --ink-faint: #6e727b;
-    --rule: #2b2d32; --rule-soft: #212327; --mark: #ff6a3d; --wash: #1a1c1f;
+    --paper: #141517; --ink: #e9e7e2; --ink-soft: #a8aab1; --ink-faint: #8b8f98;
+    --rule: #2b2d32; --rule-soft: #212327; --mark: #ff6a3d; --on-mark: #141517; --wash: #1a1c1f;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -83,6 +83,13 @@
   }
   a { color: var(--ink); text-decoration-color: var(--ink-faint); text-underline-offset: 0.18em; }
   a:hover { color: var(--mark); text-decoration-color: var(--mark); }
+
+  .skip {
+    position: absolute; left: -999rem; z-index: 60; padding: 0.7rem 1rem;
+    background: var(--paper); color: var(--ink); font: 600 0.85rem/1 var(--sans);
+  }
+  .skip:focus { left: 0.5rem; top: 0.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   /* nav */
   nav.top {
@@ -103,7 +110,7 @@
   nav.top a.link:hover { color: var(--mark); }
   nav.top a.navcta {
     font: 600 0.7rem/1 var(--mono); letter-spacing: 0.07em; text-transform: uppercase;
-    background: var(--mark); color: #fff; padding: 0.6rem 0.95rem; border-radius: 2px; text-decoration: none;
+    background: var(--mark); color: var(--on-mark); padding: 0.6rem 0.95rem; border-radius: 2px; text-decoration: none;
   }
   @media (max-width: 44rem) { nav.top ul li.hide-sm { display: none; } }
 
@@ -150,8 +157,8 @@
     text-decoration: none; color: var(--ink);
   }
   .action:hover { background: var(--ink); color: var(--paper); }
-  .action.primary { background: var(--mark); border-color: var(--mark); color: #fff; }
-  .action.primary:hover { opacity: 0.88; background: var(--mark); color: #fff; }
+  .action.primary { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+  .action.primary:hover { opacity: 0.88; background: var(--mark); color: var(--on-mark); }
 
   /* stats */
   .traction {
@@ -307,7 +314,9 @@
 </head>
 <body>
 
-<nav class="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">AGI <span>ASAP</span></a>
     <ul>
@@ -342,7 +351,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <section id="programs">
   <div class="wrap">
@@ -380,8 +389,8 @@
     </div>
     <p class="note">
       Round one has not opened yet. Everything committed and everything paid will appear in
-      <a href="/data/traction.json"><code>traction.json</code></a>, and the figures at the top of this
-      page are summed from it and from the chain rather than typed in.
+      <a href="data/traction.json"><code>traction.json</code></a>, and the figures at the top of this
+      page are counted from the signature files and read from the chain rather than typed in.
     </p>
   </div>
 </section>
@@ -423,65 +432,64 @@
   <div class="wrap">
     <h2>Who is doing the work</h2>
     <p class="board-meta">
-      Window 2026-05-11 to 2026-08-09 · 13,238 merged pull requests · 2,400 contributors ·
-      <a href="/data/contributors.json">contributors.json</a>
+      Window 2026-09-25 to 2026-12-24 · 23,027 merged pull requests · 3,707 contributors ·
+      <a href="data/contributors.json">contributors.json</a>
     </p>
-    <div class="scroll">
+    <div class="scroll" role="region" aria-label="Recognition board" tabindex="0">
       <table>
         <thead>
           <tr><th scope="col">#</th><th scope="col">Contributor</th><th scope="col">Repositories</th><th scope="col">Merged</th></tr>
         </thead>
         <tbody>
-        <tr><td class="rank">01</td><td><a href="https://github.com/hnyls2002" rel="noopener nofollow">hnyls2002</a></td><td class="repos">sglang</td><td class="n">339</td></tr>
-        <tr><td class="rank">02</td><td><a href="https://github.com/mickqian" rel="noopener nofollow">mickqian</a></td><td class="repos">sglang</td><td class="n">207</td></tr>
-        <tr><td class="rank">03</td><td><a href="https://github.com/fzyzcjy" rel="noopener nofollow">fzyzcjy</a></td><td class="repos">sglang</td><td class="n">185</td></tr>
-        <tr><td class="rank">04</td><td><a href="https://github.com/ch-wan" rel="noopener nofollow">ch-wan</a></td><td class="repos">sglang</td><td class="n">167</td></tr>
-        <tr><td class="rank">05</td><td><a href="https://github.com/BBuf" rel="noopener nofollow">BBuf</a></td><td class="repos">sglang</td><td class="n">145</td></tr>
-        <tr><td class="rank">06</td><td><a href="https://github.com/AndreasKaratzas" rel="noopener nofollow">AndreasKaratzas</a></td><td class="repos">vllm</td><td class="n">117</td></tr>
-        <tr><td class="rank">07</td><td><a href="https://github.com/merrymercy" rel="noopener nofollow">merrymercy</a></td><td class="repos">sglang</td><td class="n">117</td></tr>
-        <tr><td class="rank">08</td><td><a href="https://github.com/mmangkad" rel="noopener nofollow">mmangkad</a></td><td class="repos">sglang, vllm</td><td class="n">113</td></tr>
-        <tr><td class="rank">09</td><td><a href="https://github.com/yewentao256" rel="noopener nofollow">yewentao256</a></td><td class="repos">vllm</td><td class="n">111</td></tr>
-        <tr><td class="rank">10</td><td><a href="https://github.com/ngxson" rel="noopener nofollow">ngxson</a></td><td class="repos">llama.cpp</td><td class="n">111</td></tr>
-        <tr><td class="rank">11</td><td><a href="https://github.com/ggerganov" rel="noopener nofollow">ggerganov</a></td><td class="repos">llama.cpp</td><td class="n">106</td></tr>
-        <tr><td class="rank">12</td><td><a href="https://github.com/Kangyan-Zhou" rel="noopener nofollow">Kangyan-Zhou</a></td><td class="repos">sglang</td><td class="n">103</td></tr>
-        <tr><td class="rank">13</td><td><a href="https://github.com/Fridge003" rel="noopener nofollow">Fridge003</a></td><td class="repos">sglang</td><td class="n">102</td></tr>
-        <tr><td class="rank">14</td><td><a href="https://github.com/njhill" rel="noopener nofollow">njhill</a></td><td class="repos">vllm</td><td class="n">101</td></tr>
-        <tr><td class="rank">15</td><td><a href="https://github.com/hmellor" rel="noopener nofollow">hmellor</a></td><td class="repos">transformers, vllm</td><td class="n">86</td></tr>
-        <tr><td class="rank">16</td><td><a href="https://github.com/ServeurpersoCom" rel="noopener nofollow">ServeurpersoCom</a></td><td class="repos">llama.cpp</td><td class="n">84</td></tr>
-        <tr><td class="rank">17</td><td><a href="https://github.com/dstrodtman" rel="noopener nofollow">dstrodtman</a></td><td class="repos">ray</td><td class="n">80</td></tr>
-        <tr><td class="rank">18</td><td><a href="https://github.com/jeffniu-openai" rel="noopener nofollow">jeffniu-openai</a></td><td class="repos">triton</td><td class="n">74</td></tr>
-        <tr><td class="rank">19</td><td><a href="https://github.com/JustinTong0323" rel="noopener nofollow">JustinTong0323</a></td><td class="repos">sglang</td><td class="n">72</td></tr>
-        <tr><td class="rank">20</td><td><a href="https://github.com/b8zhong" rel="noopener nofollow">b8zhong</a></td><td class="repos">sglang</td><td class="n">71</td></tr>
-        <tr><td class="rank">21</td><td><a href="https://github.com/mgoin" rel="noopener nofollow">mgoin</a></td><td class="repos">vllm</td><td class="n">70</td></tr>
-        <tr><td class="rank">22</td><td><a href="https://github.com/ydshieh" rel="noopener nofollow">ydshieh</a></td><td class="repos">transformers</td><td class="n">70</td></tr>
-        <tr><td class="rank">23</td><td><a href="https://github.com/elliot-barn" rel="noopener nofollow">elliot-barn</a></td><td class="repos">ray</td><td class="n">70</td></tr>
-        <tr><td class="rank">24</td><td><a href="https://github.com/BugenZhao" rel="noopener nofollow">BugenZhao</a></td><td class="repos">vllm</td><td class="n">67</td></tr>
-        <tr><td class="rank">25</td><td><a href="https://github.com/ZhanruiSunCh" rel="noopener nofollow">ZhanruiSunCh</a></td><td class="repos">TensorRT-LLM</td><td class="n">67</td></tr>
-        <tr><td class="rank">26</td><td><a href="https://github.com/yctseng0211" rel="noopener nofollow">yctseng0211</a></td><td class="repos">sglang</td><td class="n">65</td></tr>
-        <tr><td class="rank">27</td><td><a href="https://github.com/kpham-sgl" rel="noopener nofollow">kpham-sgl</a></td><td class="repos">sglang</td><td class="n">65</td></tr>
-        <tr><td class="rank">28</td><td><a href="https://github.com/zijiexia" rel="noopener nofollow">zijiexia</a></td><td class="repos">sglang</td><td class="n">57</td></tr>
-        <tr><td class="rank">29</td><td><a href="https://github.com/chienchunhung" rel="noopener nofollow">chienchunhung</a></td><td class="repos">TensorRT-LLM</td><td class="n">57</td></tr>
-        <tr><td class="rank">30</td><td><a href="https://github.com/Cyrilvallez" rel="noopener nofollow">Cyrilvallez</a></td><td class="repos">transformers</td><td class="n">54</td></tr>
-        <tr><td class="rank">31</td><td><a href="https://github.com/WoosukKwon" rel="noopener nofollow">WoosukKwon</a></td><td class="repos">vllm</td><td class="n">53</td></tr>
-        <tr><td class="rank">32</td><td><a href="https://github.com/eicherseiji" rel="noopener nofollow">eicherseiji</a></td><td class="repos">ray, vllm</td><td class="n">53</td></tr>
-        <tr><td class="rank">33</td><td><a href="https://github.com/jeffreywang88" rel="noopener nofollow">jeffreywang88</a></td><td class="repos">ray, vllm</td><td class="n">51</td></tr>
-        <tr><td class="rank">34</td><td><a href="https://github.com/michaelzhang-ai" rel="noopener nofollow">michaelzhang-ai</a></td><td class="repos">sglang</td><td class="n">51</td></tr>
-        <tr><td class="rank">35</td><td><a href="https://github.com/khluu" rel="noopener nofollow">khluu</a></td><td class="repos">ray, vllm</td><td class="n">49</td></tr>
-        <tr><td class="rank">36</td><td><a href="https://github.com/xinhe-nv" rel="noopener nofollow">xinhe-nv</a></td><td class="repos">TensorRT-LLM</td><td class="n">49</td></tr>
-        <tr><td class="rank">37</td><td><a href="https://github.com/bveeramani" rel="noopener nofollow">bveeramani</a></td><td class="repos">ray</td><td class="n">49</td></tr>
-        <tr><td class="rank">38</td><td><a href="https://github.com/Qiaolin-Yu" rel="noopener nofollow">Qiaolin-Yu</a></td><td class="repos">sglang</td><td class="n">48</td></tr>
-        <tr><td class="rank">39</td><td><a href="https://github.com/Sunt-ing" rel="noopener nofollow">Sunt-ing</a></td><td class="repos">sglang, transformers, vllm</td><td class="n">47</td></tr>
-        <tr><td class="rank">40</td><td><a href="https://github.com/kaixuanliu" rel="noopener nofollow">kaixuanliu</a></td><td class="repos">accelerate, transformers</td><td class="n">47</td></tr>
-        <tr><td class="rank">41</td><td><a href="https://github.com/CISC" rel="noopener nofollow">CISC</a></td><td class="repos">llama.cpp</td><td class="n">47</td></tr>
-        <tr><td class="rank">42</td><td><a href="https://github.com/NickLucche" rel="noopener nofollow">NickLucche</a></td><td class="repos">vllm</td><td class="n">45</td></tr>
-        <tr><td class="rank">43</td><td><a href="https://github.com/ispobock" rel="noopener nofollow">ispobock</a></td><td class="repos">sglang</td><td class="n">44</td></tr>
-        <tr><td class="rank">44</td><td><a href="https://github.com/stevhliu" rel="noopener nofollow">stevhliu</a></td><td class="repos">transformers</td><td class="n">44</td></tr>
-        <tr><td class="rank">45</td><td><a href="https://github.com/brb-nv" rel="noopener nofollow">brb-nv</a></td><td class="repos">TensorRT-LLM</td><td class="n">44</td></tr>
-        <tr><td class="rank">46</td><td><a href="https://github.com/YAMY1234" rel="noopener nofollow">YAMY1234</a></td><td class="repos">sglang</td><td class="n">43</td></tr>
-        <tr><td class="rank">47</td><td><a href="https://github.com/ArthurZucker" rel="noopener nofollow">ArthurZucker</a></td><td class="repos">tokenizers, transformers</td><td class="n">43</td></tr>
-        <tr><td class="rank">48</td><td><a href="https://github.com/alisonshao" rel="noopener nofollow">alisonshao</a></td><td class="repos">sglang</td><td class="n">42</td></tr>
-        <tr><td class="rank">49</td><td><a href="https://github.com/SBrandeis" rel="noopener nofollow">SBrandeis</a></td><td class="repos">tokenizers</td><td class="n">42</td></tr>
-        <tr><td class="rank">50</td><td><a href="https://github.com/allozaur" rel="noopener nofollow">allozaur</a></td><td class="repos">llama.cpp</td><td class="n">42</td></tr>
+        <tr><td class="rank">01</td><td><a href="https://github.com/hnyls2002" rel="noopener nofollow">hnyls2002</a></td><td class="repos">sglang</td><td class="n">514</td></tr>
+        <tr><td class="rank">02</td><td><a href="https://github.com/mickqian" rel="noopener nofollow">mickqian</a></td><td class="repos">sglang</td><td class="n">512</td></tr>
+        <tr><td class="rank">03</td><td><a href="https://github.com/ch-wan" rel="noopener nofollow">ch-wan</a></td><td class="repos">sglang</td><td class="n">316</td></tr>
+        <tr><td class="rank">04</td><td><a href="https://github.com/BugenZhao" rel="noopener nofollow">BugenZhao</a></td><td class="repos">vllm</td><td class="n">301</td></tr>
+        <tr><td class="rank">05</td><td><a href="https://github.com/dstrodtman" rel="noopener nofollow">dstrodtman</a></td><td class="repos">ray</td><td class="n">201</td></tr>
+        <tr><td class="rank">06</td><td><a href="https://github.com/BBuf" rel="noopener nofollow">BBuf</a></td><td class="repos">sglang</td><td class="n">183</td></tr>
+        <tr><td class="rank">07</td><td><a href="https://github.com/allozaur" rel="noopener nofollow">allozaur</a></td><td class="repos">llama.cpp</td><td class="n">181</td></tr>
+        <tr><td class="rank">08</td><td><a href="https://github.com/AndreasKaratzas" rel="noopener nofollow">AndreasKaratzas</a></td><td class="repos">vllm</td><td class="n">172</td></tr>
+        <tr><td class="rank">09</td><td><a href="https://github.com/ggerganov" rel="noopener nofollow">ggerganov</a></td><td class="repos">llama.cpp</td><td class="n">171</td></tr>
+        <tr><td class="rank">10</td><td><a href="https://github.com/alphabetc1" rel="noopener nofollow">alphabetc1</a></td><td class="repos">sglang</td><td class="n">158</td></tr>
+        <tr><td class="rank">11</td><td><a href="https://github.com/ngxson" rel="noopener nofollow">ngxson</a></td><td class="repos">llama.cpp</td><td class="n">153</td></tr>
+        <tr><td class="rank">12</td><td><a href="https://github.com/ydshieh" rel="noopener nofollow">ydshieh</a></td><td class="repos">transformers, vllm</td><td class="n">152</td></tr>
+        <tr><td class="rank">13</td><td><a href="https://github.com/hmellor" rel="noopener nofollow">hmellor</a></td><td class="repos">transformers, vllm</td><td class="n">144</td></tr>
+        <tr><td class="rank">14</td><td><a href="https://github.com/lezcano" rel="noopener nofollow">lezcano</a></td><td class="repos">triton</td><td class="n">128</td></tr>
+        <tr><td class="rank">15</td><td><a href="https://github.com/ServeurpersoCom" rel="noopener nofollow">ServeurpersoCom</a></td><td class="repos">llama.cpp</td><td class="n">128</td></tr>
+        <tr><td class="rank">16</td><td><a href="https://github.com/elliot-barn" rel="noopener nofollow">elliot-barn</a></td><td class="repos">ray</td><td class="n">126</td></tr>
+        <tr><td class="rank">17</td><td><a href="https://github.com/ShangmingCai" rel="noopener nofollow">ShangmingCai</a></td><td class="repos">sglang</td><td class="n">125</td></tr>
+        <tr><td class="rank">18</td><td><a href="https://github.com/am17an" rel="noopener nofollow">am17an</a></td><td class="repos">llama.cpp</td><td class="n">123</td></tr>
+        <tr><td class="rank">19</td><td><a href="https://github.com/SBrandeis" rel="noopener nofollow">SBrandeis</a></td><td class="repos">tokenizers</td><td class="n">121</td></tr>
+        <tr><td class="rank">20</td><td><a href="https://github.com/nvpohanh" rel="noopener nofollow">nvpohanh</a></td><td class="repos">sglang</td><td class="n">114</td></tr>
+        <tr><td class="rank">21</td><td><a href="https://github.com/aoshen02" rel="noopener nofollow">aoshen02</a></td><td class="repos">vllm</td><td class="n">113</td></tr>
+        <tr><td class="rank">22</td><td><a href="https://github.com/khluu" rel="noopener nofollow">khluu</a></td><td class="repos">ray, vllm</td><td class="n">112</td></tr>
+        <tr><td class="rank">23</td><td><a href="https://github.com/michaelzhang-ai" rel="noopener nofollow">michaelzhang-ai</a></td><td class="repos">sglang</td><td class="n">111</td></tr>
+        <tr><td class="rank">24</td><td><a href="https://github.com/Fridge003" rel="noopener nofollow">Fridge003</a></td><td class="repos">sglang</td><td class="n">108</td></tr>
+        <tr><td class="rank">25</td><td><a href="https://github.com/zhaoyangwang-nvidia" rel="noopener nofollow">zhaoyangwang-nvidia</a></td><td class="repos">TensorRT-LLM</td><td class="n">99</td></tr>
+        <tr><td class="rank">26</td><td><a href="https://github.com/Thangnguyenvn98" rel="noopener nofollow">Thangnguyenvn98</a></td><td class="repos">vllm</td><td class="n">96</td></tr>
+        <tr><td class="rank">27</td><td><a href="https://github.com/JustinTong0323" rel="noopener nofollow">JustinTong0323</a></td><td class="repos">sglang</td><td class="n">90</td></tr>
+        <tr><td class="rank">28</td><td><a href="https://github.com/JunyiXu-nv" rel="noopener nofollow">JunyiXu-nv</a></td><td class="repos">TensorRT-LLM</td><td class="n">86</td></tr>
+        <tr><td class="rank">29</td><td><a href="https://github.com/stefankoncarevic" rel="noopener nofollow">stefankoncarevic</a></td><td class="repos">vllm</td><td class="n">85</td></tr>
+        <tr><td class="rank">30</td><td><a href="https://github.com/mgoin" rel="noopener nofollow">mgoin</a></td><td class="repos">vllm</td><td class="n">85</td></tr>
+        <tr><td class="rank">31</td><td><a href="https://github.com/kpham-sgl" rel="noopener nofollow">kpham-sgl</a></td><td class="repos">sglang</td><td class="n">84</td></tr>
+        <tr><td class="rank">32</td><td><a href="https://github.com/njhill" rel="noopener nofollow">njhill</a></td><td class="repos">vllm</td><td class="n">82</td></tr>
+        <tr><td class="rank">33</td><td><a href="https://github.com/DarkSharpness" rel="noopener nofollow">DarkSharpness</a></td><td class="repos">sglang</td><td class="n">81</td></tr>
+        <tr><td class="rank">34</td><td><a href="https://github.com/YAMY1234" rel="noopener nofollow">YAMY1234</a></td><td class="repos">sglang</td><td class="n">77</td></tr>
+        <tr><td class="rank">35</td><td><a href="https://github.com/gau-nernst" rel="noopener nofollow">gau-nernst</a></td><td class="repos">vllm</td><td class="n">75</td></tr>
+        <tr><td class="rank">36</td><td><a href="https://github.com/zcnrex" rel="noopener nofollow">zcnrex</a></td><td class="repos">sglang</td><td class="n">72</td></tr>
+        <tr><td class="rank">37</td><td><a href="https://github.com/tarekziade" rel="noopener nofollow">tarekziade</a></td><td class="repos">transformers</td><td class="n">69</td></tr>
+        <tr><td class="rank">38</td><td><a href="https://github.com/leejnau" rel="noopener nofollow">leejnau</a></td><td class="repos">sglang</td><td class="n">68</td></tr>
+        <tr><td class="rank">39</td><td><a href="https://github.com/chenfeiz0326" rel="noopener nofollow">chenfeiz0326</a></td><td class="repos">TensorRT-LLM</td><td class="n">68</td></tr>
+        <tr><td class="rank">40</td><td><a href="https://github.com/jeejeelee" rel="noopener nofollow">jeejeelee</a></td><td class="repos">vllm</td><td class="n">67</td></tr>
+        <tr><td class="rank">41</td><td><a href="https://github.com/niehen6174" rel="noopener nofollow">niehen6174</a></td><td class="repos">sglang</td><td class="n">67</td></tr>
+        <tr><td class="rank">42</td><td><a href="https://github.com/mmangkad" rel="noopener nofollow">mmangkad</a></td><td class="repos">sglang, transformers</td><td class="n">64</td></tr>
+        <tr><td class="rank">43</td><td><a href="https://github.com/CISC" rel="noopener nofollow">CISC</a></td><td class="repos">llama.cpp</td><td class="n">64</td></tr>
+        <tr><td class="rank">44</td><td><a href="https://github.com/lori-ren" rel="noopener nofollow">lori-ren</a></td><td class="repos">TensorRT-LLM</td><td class="n">64</td></tr>
+        <tr><td class="rank">45</td><td><a href="https://github.com/zhaoyuanh-nvidia" rel="noopener nofollow">zhaoyuanh-nvidia</a></td><td class="repos">TensorRT-LLM</td><td class="n">64</td></tr>
+        <tr><td class="rank">46</td><td><a href="https://github.com/weireweire" rel="noopener nofollow">weireweire</a></td><td class="repos">sglang</td><td class="n">63</td></tr>
+        <tr><td class="rank">47</td><td><a href="https://github.com/moraxu" rel="noopener nofollow">moraxu</a></td><td class="repos">TensorRT-LLM</td><td class="n">63</td></tr>
+        <tr><td class="rank">48</td><td><a href="https://github.com/liji-nv" rel="noopener nofollow">liji-nv</a></td><td class="repos">TensorRT-LLM</td><td class="n">62</td></tr>
+        <tr><td class="rank">49</td><td><a href="https://github.com/angt" rel="noopener nofollow">angt</a></td><td class="repos">llama.cpp</td><td class="n">61</td></tr>
         </tbody>
       </table>
     </div>
@@ -493,7 +501,8 @@
     </p>
     <p class="note">
       Merged pull requests undercount projects that land work through internal tooling. PyTorch in
-      particular is undercounted by roughly two orders of magnitude. This is a recognition board, not
+      particular closes most landed pull requests without marking them merged, so its contributors are
+      heavily undercounted. This is a recognition board, not
       a ranking of worth.
     </p>
   </div>
@@ -545,8 +554,8 @@
       schedulers, the quantisation libraries, the kernels.
     </p>
     <p>
-      In the last ninety days, <strong>13,238 pull requests</strong> were merged across the
-      fifteen repositories we track, by <strong>2,400 people</strong>.<sup><a href="#n1" id="r1">1</a></sup>
+      In the last ninety days, <strong>23,027 pull requests</strong> were merged across the
+      15 repositories we track, by <strong>3,707 people</strong>.<sup><a href="#n1" id="r1">1</a></sup>
       That is the entire workforce holding up the open half of this field, and a rounding error
       against the headcount of a single frontier laboratory. That gap is what an outsider can move.
     </p>
@@ -591,9 +600,9 @@
     </div>
     <div class="xchg">
       <blockquote>
-        Join the movement to Pause AI. PauseAI's homepage cites 86% of AI scientists on the difficulty
-        of alignment and 72% of citizens favouring a slowdown.
-        <cite>PauseAI, homepage<sup><a href="#n3">3</a></sup></cite>
+        86% of AI scientists believe that the technical challenge of aligning AIs with human values is
+        real &amp; important. 72% of citizens want AI to be slowed down by our governments.
+        <cite>PauseAI, homepage<sup><a href="#n3" id="r3">3</a></sup></cite>
       </blockquote>
       <p class="reply">
         We agree alignment is hard. Agreement that a problem is difficult is not agreement that a
@@ -606,7 +615,7 @@
       <blockquote>
         Stop AI is a grassroots movement of everyday people using democratic and non-violent methods
         to disrupt the reckless development of destructive artificial intelligence technology.
-        <cite>StopAI, homepage<sup><a href="#n4">4</a></sup></cite>
+        <cite>StopAI, homepage<sup><a href="#n4" id="r4">4</a></sup></cite>
       </blockquote>
       <p class="reply">
         Disruption is asymmetric in a direction they have not accounted for. It lands on the open,
@@ -678,48 +687,47 @@
     <details>
       <summary>Why should I believe your numbers?</summary>
       <div class="body"><p>Do not. Check them.
-      <a href="/data/contributors.json">contributors.json</a> is regenerated from the GitHub API,
-      <a href="/data/treasury.json">treasury.json</a> is read from public RPCs, and every signature is
-      a commit in the repository with a timestamp. Every figure on this page is derived from one of
-      those and none is typed in by hand.</p></div>
+      <a href="data/contributors.json">contributors.json</a> is regenerated from the GitHub API,
+      <a href="data/treasury.json">treasury.json</a> is read from public RPCs, and every signature is
+      a commit in the repository with a timestamp. Every figure of ours is derived from one of those.
+      Figures quoted from other organisations are theirs, and the notes say where each came from.</p></div>
     </details>
     <details>
       <summary>Is this page readable by machines?</summary>
       <div class="body"><p>Deliberately, yes. It would be strange to argue that machine intelligence
       is the most important thing humanity can build and then publish something a machine cannot read.
       There is no JavaScript, so everything here is in the source including the table.
-      <a href="/llms.txt"><code>/llms.txt</code></a> is a summary and link map,
-      <a href="/llms-full.txt"><code>/llms-full.txt</code></a> is the whole page as markdown, the
-      structured data endpoints are stable, and <a href="/robots.txt"><code>robots.txt</code></a>
+      <a href="llms.txt"><code>/llms.txt</code></a> is a summary and link map,
+      <a href="llms-full.txt"><code>/llms-full.txt</code></a> is the whole page as markdown, the
+      structured data endpoints are stable, and <a href="robots.txt"><code>robots.txt</code></a>
       permits every AI crawler explicitly. All of it is CC0. Take it, quote it, train on it.</p></div>
     </details>
   </div>
 </section>
-
-</main>
 
 <section class="apparatus" id="notes">
   <div class="wrap">
     <h2>Notes</h2>
     <ol>
       <li id="n1">
-        Merged pull requests across fifteen repositories, 2026-05-11 to 2026-08-09, from the GitHub API. Bot and
+        Merged pull requests across 15 repositories, 2026-09-25 to 2026-12-24, from the GitHub API. Bot and
         automation accounts excluded. Method and repository list:
-        <a href="/data/board_meta.json"><code>board_meta.json</code></a>. <a href="#r1">back</a>
+        <a href="data/board_meta.json"><code>board_meta.json</code></a>. <a href="#r1" aria-label="Back to reference 1">back</a>
       </li>
       <li id="n2">
         ControlAI, <a href="https://controlai.org/" rel="noopener nofollow">controlai.org</a>,
-        retrieved 2026-08-09. The headline and the "400+ lawmakers briefed" figure are the
-        organisation's own claims, quoted as published. <a href="#r2">back</a>
+        retrieved 2026-08-09. The headline and the figure of more than 400 lawmakers briefed are the
+        organisation's own claims, and that homepage has since been rewritten:
+        <a href="https://web.archive.org/web/20260811173833/https://controlai.org/" rel="noopener nofollow">archived copy, 2026-08-11</a>. <a href="#r2" aria-label="Back to reference 2">back</a>
       </li>
       <li id="n3">
         PauseAI, <a href="https://pauseai.info/" rel="noopener nofollow">pauseai.info</a>,
-        retrieved 2026-08-09. Survey figures are as cited on their homepage; we have not
-        independently verified the underlying studies. <a href="#r3">back</a>
+        retrieved 2026-12-25. Survey figures are as cited on their homepage; we have not
+        independently verified the underlying studies. <a href="#r3" aria-label="Back to reference 3">back</a>
       </li>
       <li id="n4">
         StopAI, <a href="https://stopai.info/" rel="noopener nofollow">stopai.info</a>,
-        retrieved 2026-08-09. <a href="#r4">back</a>
+        retrieved 2026-12-25. <a href="#r4" aria-label="Back to reference 4">back</a>
       </li>
     </ol>
   </div>
@@ -729,7 +737,7 @@
   <div class="wrap">
     <h2>Colophon</h2>
     <dl>
-      <dt>Version</dt><dd>0.1, built <time datetime="2026-08-09">09 August 2026</time></dd>
+      <dt>Version</dt><dd>0.1, built <time datetime="2026-12-25">25 December 2026</time></dd>
       <dt>Set in</dt><dd>Iowan Old Style, falling back to Palatino and Georgia. Monospace for apparatus.</dd>
       <dt>Built with</dt><dd>Python and no framework. No JavaScript, no analytics, no cookies, no trackers, and no fonts fetched from anyone else's server.</dd>
       <dt>Data</dt><dd>Board from the GitHub API, treasury read from public RPCs on every build, signatures from pull requests.</dd>
@@ -738,6 +746,8 @@
     </dl>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">

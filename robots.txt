@@ -32,4 +32,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://agiasap.org/sitemap.xml
+Sitemap: https://pjdurden.github.io/agiasap/sitemap.xml

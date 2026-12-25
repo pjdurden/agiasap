@@ -220,7 +220,7 @@ jobs:
           AUTO: ${{ steps.trust.outputs.auto }}
         run: |
           if [ "$AUTO" = "true" ]; then
-            gh issue comment "$ISSUE" --body "Signed, and merged. You will appear on the site at the next build, within the hour.
+            gh issue comment "$ISSUE" --body "Signed, and merged. You will appear on the site after the next daily build.
 
           Changed your mind at any point? Say so here or open a pull request deleting your file. Removals are never questioned."
           else
@@ -240,4 +240,4 @@ jobs:
 
           **${REASON}**
 
-          Edit this issue to correct it and we will pick it up, or just say what you meant and it will be sorted by hand. Full log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          Open a new signing issue with the correction and it will be picked up, or just say here what you meant and it will be sorted by hand. Full log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

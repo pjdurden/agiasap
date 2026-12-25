@@ -7,6 +7,7 @@ Emits:
     llms.txt         summary and link map for models
     llms-full.txt    the complete declaration as plain markdown
     robots.txt       every AI crawler explicitly permitted
+    sitemap.xml      the pages listed for crawlers
 
 Run build_board.py first to produce data/contributors.json.
 
@@ -16,13 +17,28 @@ Run build_board.py first to produce data/contributors.json.
 import datetime as dt
 import html
 import json
+import os
 import pathlib
 import re
 import sys
 
+from build_board import is_bot, load_optout
+
 # ---------------------------------------------------------------- config
-SITE = "https://agiasap.org"
 GH_REPO = "pjdurden/agiasap"
+
+
+def site_url(domain: str) -> str:
+    """The address the page is really served from, without a trailing slash."""
+    if domain.strip():
+        return f"https://{domain.strip()}"
+    owner, repo = GH_REPO.split("/")
+    return f"https://{owner}.github.io/{repo}"
+
+
+# Same repository variable that decides whether deploy.yml writes a CNAME, so
+# the canonical link and the hosting cannot disagree.
+SITE = site_url(os.environ.get("CUSTOM_DOMAIN", ""))
 # The signing button opens the prefilled issue form; a workflow turns it into a PR.
 SIGN_URL = f"https://github.com/{GH_REPO}/issues/new?template=sign.yml"
 ENQUIRY_URL = f"https://github.com/{GH_REPO}/issues/new?template=fund.yml"
@@ -31,6 +47,8 @@ ENQUIRY_URL = f"https://github.com/{GH_REPO}/issues/new?template=fund.yml"
 REMOVE_URL = f"https://github.com/{GH_REPO}/issues/new?template=remove.yml"
 CORRECTION_URL = f"https://github.com/{GH_REPO}/issues/new"
 VERSION = "0.1"
+# First commit and first deploy. The build date is not the publication date.
+PUBLISHED = "2026-08-09"
 
 # Which cells the traction strip shows, in order. Rounds and payouts are out
 # until there is something to put in them; a box of zeros above the fold reads
@@ -53,7 +71,7 @@ def load():
         sys.exit(f"missing {TEMPLATE}")
     if not DATA.exists():
         sys.exit(f"missing {DATA}. Run build_board.py first.")
-    rows = json.loads(DATA.read_text())
+    rows = prune_board(json.loads(DATA.read_text()), load_optout())
     meta = json.loads(META.read_text()) if META.exists() else {}
     # One file per signatory. Sorted by signing date, then handle, so the order
     # is the order people actually signed in rather than filesystem order.
@@ -63,6 +81,16 @@ def load():
     fund = json.loads(FUNDING.read_text()) if FUNDING.exists() else {}
     treas = json.loads(TREASURY.read_text()) if TREASURY.exists() else {}
     return TEMPLATE.read_text(), rows, meta, sigs, trac, fund, treas
+
+
+def prune_board(rows, excluded: set) -> list:
+    """
+    Drop opted-out and automation accounts from data already on disk.
+
+    An ordinary push rebuilds the page without refetching the board, so without
+    this a removal merged today would stay published until the next daily refresh.
+    """
+    return [r for r in rows if r["login"].lower() not in excluded and not is_bot(r["login"])]
 
 
 def money(amount, currency: str) -> str:
@@ -175,7 +203,13 @@ def traction_strip(sigs, fig, treas) -> str:
     labels = {
         "signatories": ("Signatories", f"{len(sigs):,}"),
         "committed": ("Committed", fig["committed"]),
-        "received": ("Received", money(treas.get("usd_total", 0), "USD")),
+        # read_treasury.py records chains it could not read and assets it could
+        # not price. Either makes the total a floor, and the page has to say so.
+        "received": (
+            "Received" if treas.get("complete", True) and treas.get("priced", True)
+            else "Received, at least",
+            money(treas.get("usd_total", 0), "USD"),
+        ),
         "rounds": ("Rounds run", fig["rounds"]),
         "paid_out": ("Paid out", fig["paid_out"]),
     }
@@ -194,6 +228,8 @@ def render(tpl, rows, meta, sigs, trac, fund, treas) -> str:
     fig = traction_figures(trac)
     has_wallet = bool(fund.get("wallets"))
     subs = {
+        "__SITE__": SITE,
+        "__PUBLISHED__": PUBLISHED,
         "__ISO_DATE__": today.isoformat(),
         "__HUMAN_DATE__": today.strftime("%d %B %Y"),
         "__VERSION__": VERSION,
@@ -204,6 +240,7 @@ def render(tpl, rows, meta, sigs, trac, fund, treas) -> str:
         "__TRACTION_STRIP__": traction_strip(sigs, fig, treas),
         "__WINDOW__": window,
         "__STAT_PRS__": f'{meta.get("total_prs", 0):,}',
+        "__STAT_REPOS__": f'{len(meta.get("repos", [])):,}',
         "__STAT_PEOPLE__": f'{meta.get("total_people", 0):,}',
         "__REMOVE_URL__": REMOVE_URL,
         "__CORRECTION_URL__": CORRECTION_URL,
@@ -228,13 +265,17 @@ BLOCK = re.compile(
 )
 
 
-def to_markdown(page: str, rows, meta) -> str:
+def to_markdown(page: str, rows, meta, sigs, fund) -> str:
     """Derive the plain-text mirror from the rendered page, so the two cannot drift."""
     article = re.search(r"<header class=\"hero\"(.*?)</footer>", page, re.S)
     body = article.group(1) if article else page
     # Navigation duplicates the section headings and would otherwise arrive
     # as a stray bullet list at the top of the mirror.
     body = re.sub(r"<nav\b.*?</nav>", "", body, flags=re.S)
+    # A line break is a space once the tags are gone.
+    body = re.sub(r"<br\s*/?>", " ", body)
+    # Return links from the notes mean nothing without anchors.
+    body = re.sub(r"<a href=\"#r\d+\"[^>]*>back</a>", "", body)
     # Dateline separators live in CSS ::after, so they are absent from the text.
     body = body.replace("</span><span>", " · ")
     # Pull quotes are <em>, which the block matcher ignores. Promote them.
@@ -266,7 +307,7 @@ def to_markdown(page: str, rows, meta) -> str:
         if tag == "h1":
             lines += [f"> {text}", ""]
         elif tag == "h2":
-            lines += [f"## {text}", ""]
+            lines += ["", f"## {text}", ""]
         elif tag == "h3":
             lines += [f"### {text}", ""]
         elif tag == "li":
@@ -301,6 +342,17 @@ def to_markdown(page: str, rows, meta) -> str:
         "",
         "Inclusion is recognition of published work, not affiliation or endorsement.",
         f"Removal on request: {REMOVE_URL}",
+        "",
+        "## Signatory list",
+        "",
+    ]
+    for s in sigs:
+        aff = f', {s["affiliation"]}' if s.get("affiliation") else ""
+        lines.append(f'- {s["name"]} (@{s["github"]}){aff}')
+    lines += ["", "## Funding addresses", ""]
+    for w in fund.get("wallets") or []:
+        lines.append(f'- {w["chain"]}: `{w["address"]}` ({", ".join(w.get("assets", []))})')
+    lines += [
         "",
         "Public domain, CC0 1.0.",
         "",
@@ -378,17 +430,33 @@ Sitemap: {site}/sitemap.xml
 """
 
 
+def sitemap_xml() -> str:
+    today = dt.date.today().isoformat()
+    urls = "\n".join(
+        f"  <url><loc>{SITE}/{path}</loc><lastmod>{today}</lastmod></url>"
+        for path in ("", "llms.txt", "llms-full.txt")
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n"
+    )
+
+
 def main() -> None:
     tpl, rows, meta, sigs, trac, fund, treas = load()
     page = render(tpl, rows, meta, sigs, trac, fund, treas)
 
     (ROOT / "index.html").write_text(page)
-    (ROOT / "llms-full.txt").write_text(to_markdown(page, rows, meta))
+    # The published JSON has to agree with the table rendered from it.
+    DATA.write_text(json.dumps(rows, indent=2) + "\n")
+    (ROOT / "llms-full.txt").write_text(to_markdown(page, rows, meta, sigs, fund))
     (ROOT / "llms.txt").write_text(llms_txt(meta))
     (ROOT / "robots.txt").write_text(ROBOTS.format(site=SITE))
+    (ROOT / "sitemap.xml").write_text(sitemap_xml())
 
     print(f"index.html      {len(page):>7,} bytes, {len(rows)} board rows")
-    for f in ("llms.txt", "llms-full.txt", "robots.txt"):
+    for f in ("llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml"):
         print(f"{f:<16}{(ROOT / f).stat().st_size:>7,} bytes")
     if not meta:
         print("\nwarning: data/board_meta.json missing, stats rendered as 0", file=sys.stderr)

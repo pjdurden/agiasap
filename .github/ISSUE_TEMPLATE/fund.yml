@@ -6,9 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        There is no donate button yet, deliberately. Nothing has been run and nothing has been
-        paid out, so taking money today would mean holding it against no ledger. When a round
-        exists you can fund it and see exactly where every unit went.
+        No round has been run and nothing has been paid out yet. The site lists a wallet address
+        for general contributions; use this form to sponsor something specific.
 
         In the meantime, tell us what you want to fund and we will come back to you.
         Everything committed and everything paid appears in

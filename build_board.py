@@ -53,11 +53,16 @@ META = ROOT / "data" / "board_meta.json"
 OPTOUT = ROOT / "optout.txt"
 API = "https://api.github.com/search/issues"
 
-# Bots and automation accounts never belong on a recognition board.
-BOT_MARKERS = (
-    "[bot]", "-bot", "bot-", "dependabot", "renovate", "github-actions",
-    "-agent", "-ci", "-automation", "copilot",
-)
+# Bots and automation accounts never belong on a recognition board. Markers are
+# anchored to the start or end of the login: matching them anywhere also drops
+# people whose names merely contain one, such as "jean-cinema".
+BOT_NAMES = {"dependabot", "renovate", "github-actions", "copilot"}
+BOT_PREFIXES = ("bot-", "dependabot-", "renovate-")
+BOT_SUFFIXES = ("[bot]", "-bot", "-agent", "-ci", "-automation")
+# Automation that runs under an ordinary user account, so neither the login
+# pattern nor GitHub's account type gives it away. Add to this by hand; matching
+# every login that ends in "bot" would drop people called Abbot.
+BOT_LOGINS = {"metamergebot", "pytorchbot"}
 
 
 class RepoGone(Exception):
@@ -200,8 +205,9 @@ def merged_prs(repo: str, lo: dt.date, hi: dt.date, tok: str):
         time.sleep(1)
         items = search(repo, lo, hi, page, tok).get("items", [])
         for it in items:
-            user = (it.get("user") or {}).get("login")
-            if user:
+            account = it.get("user") or {}
+            user = account.get("login")
+            if user and account.get("type") != "Bot":
                 yield user, repo
         if len(items) < 100:
             return
@@ -209,7 +215,12 @@ def merged_prs(repo: str, lo: dt.date, hi: dt.date, tok: str):
 
 def is_bot(login: str) -> bool:
     low = login.lower()
-    return any(m in low for m in BOT_MARKERS)
+    return (
+        low in BOT_NAMES
+        or low in BOT_LOGINS
+        or low.startswith(BOT_PREFIXES)
+        or low.endswith(BOT_SUFFIXES)
+    )
 
 
 def load_optout() -> set:

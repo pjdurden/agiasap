@@ -32,11 +32,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from build_site import SITE
+
 ROOT = pathlib.Path(__file__).resolve().parent
 SIGDIR = ROOT / "data" / "signatures"
 TREASURY = ROOT / "data" / "treasury.json"
 STATE = ROOT / "data" / "milestones.json"
-SITE = "https://agiasap.org"
 
 # Signature counts worth a public post. Everything else goes to Telegram only.
 SIG_MILESTONES = [1, 5, 10, 25, 50, 100, 250, 500, 1000]
