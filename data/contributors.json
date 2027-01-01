@@ -1,21 +1,21 @@
 [
   {
     "login": "mickqian",
-    "merged": 552,
+    "merged": 562,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "hnyls2002",
-    "merged": 540,
+    "merged": 537,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "metamergebot",
-    "merged": 435,
+    "merged": 429,
     "repos": [
       "sglang"
     ]
@@ -36,14 +36,14 @@
   },
   {
     "login": "BBuf",
-    "merged": 210,
+    "merged": 228,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "dstrodtman",
-    "merged": 183,
+    "merged": 178,
     "repos": [
       "ray"
     ]
@@ -64,28 +64,28 @@
   },
   {
     "login": "ggerganov",
-    "merged": 157,
-    "repos": [
-      "llama.cpp"
-    ]
-  },
-  {
-    "login": "ngxson",
-    "merged": 151,
+    "merged": 156,
     "repos": [
       "llama.cpp"
     ]
   },
   {
     "login": "alphabetc1",
-    "merged": 150,
+    "merged": 152,
     "repos": [
       "sglang"
     ]
   },
   {
+    "login": "ngxson",
+    "merged": 149,
+    "repos": [
+      "llama.cpp"
+    ]
+  },
+  {
     "login": "ydshieh",
-    "merged": 142,
+    "merged": 140,
     "repos": [
       "transformers",
       "vllm"
@@ -93,7 +93,7 @@
   },
   {
     "login": "hmellor",
-    "merged": 139,
+    "merged": 135,
     "repos": [
       "transformers",
       "vllm"
@@ -115,21 +115,21 @@
   },
   {
     "login": "elliot-barn",
-    "merged": 126,
+    "merged": 125,
     "repos": [
       "ray"
     ]
   },
   {
     "login": "nvpohanh",
-    "merged": 124,
+    "merged": 123,
     "repos": [
       "sglang"
     ]
   },
   {
     "login": "lezcano",
-    "merged": 124,
+    "merged": 122,
     "repos": [
       "triton"
     ]
@@ -142,44 +142,44 @@
     ]
   },
   {
+    "login": "JustinTong0323",
+    "merged": 120,
+    "repos": [
+      "sglang"
+    ]
+  },
+  {
     "login": "ServeurpersoCom",
-    "merged": 119,
+    "merged": 120,
     "repos": [
       "llama.cpp"
     ]
   },
   {
     "login": "aoshen02",
-    "merged": 117,
+    "merged": 115,
     "repos": [
       "vllm"
     ]
   },
   {
-    "login": "JustinTong0323",
-    "merged": 117,
-    "repos": [
-      "sglang"
-    ]
-  },
-  {
     "login": "khluu",
-    "merged": 107,
+    "merged": 106,
     "repos": [
       "ray",
       "vllm"
     ]
   },
   {
-    "login": "michaelzhang-ai",
-    "merged": 107,
+    "login": "Fridge003",
+    "merged": 106,
     "repos": [
       "sglang"
     ]
   },
   {
-    "login": "Fridge003",
-    "merged": 107,
+    "login": "michaelzhang-ai",
+    "merged": 104,
     "repos": [
       "sglang"
     ]
@@ -193,14 +193,14 @@
   },
   {
     "login": "Thangnguyenvn98",
-    "merged": 90,
+    "merged": 89,
     "repos": [
       "vllm"
     ]
   },
   {
     "login": "YAMY1234",
-    "merged": 90,
+    "merged": 89,
     "repos": [
       "sglang"
     ]
@@ -214,27 +214,34 @@
   },
   {
     "login": "mgoin",
-    "merged": 86,
+    "merged": 85,
+    "repos": [
+      "vllm"
+    ]
+  },
+  {
+    "login": "stefankoncarevic",
+    "merged": 83,
     "repos": [
       "vllm"
     ]
   },
   {
     "login": "kpham-sgl",
-    "merged": 82,
+    "merged": 81,
     "repos": [
       "sglang"
     ]
   },
   {
-    "login": "stefankoncarevic",
+    "login": "DarkSharpness",
     "merged": 81,
     "repos": [
-      "vllm"
+      "sglang"
     ]
   },
   {
-    "login": "DarkSharpness",
+    "login": "zcnrex",
     "merged": 80,
     "repos": [
       "sglang"
@@ -245,13 +252,6 @@
     "merged": 77,
     "repos": [
       "vllm"
-    ]
-  },
-  {
-    "login": "zcnrex",
-    "merged": 77,
-    "repos": [
-      "sglang"
     ]
   },
   {
@@ -298,7 +298,7 @@
   },
   {
     "login": "niehen6174",
-    "merged": 69,
+    "merged": 70,
     "repos": [
       "sglang"
     ]
@@ -325,6 +325,13 @@
     ]
   },
   {
+    "login": "yuxianq",
+    "merged": 64,
+    "repos": [
+      "TensorRT-LLM"
+    ]
+  },
+  {
     "login": "lori-ren",
     "merged": 64,
     "repos": [
@@ -340,13 +347,6 @@
   },
   {
     "login": "moraxu",
-    "merged": 63,
-    "repos": [
-      "TensorRT-LLM"
-    ]
-  },
-  {
-    "login": "yuxianq",
     "merged": 63,
     "repos": [
       "TensorRT-LLM"
